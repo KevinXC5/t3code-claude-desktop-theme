@@ -531,8 +531,8 @@ a:is([aria-label="T3 Code home"],:has(> span > [aria-label="T3"])) {
   --chat-composer-outline: var(--cd-border-strong) !important;
 }
 
-/* 当用户在「设置 → 外观 → Glass opacity」拉到 100%（实色）时，彻底关闭残留 backdrop-filter 并锁定独立 GPU 合成层 */
-:is(:root[style*="--glass-blur: 0px"],:root[style*="--glass-blur:0px"]) :is([data-slot="composer-shell"]::before,[data-slot="composer-host"]::before,[data-chat-composer-main-surface="true"],[data-slot="composer-context-strip"],[data-scroll-to-end="true"],[data-thread-details-card],.dropdown-glass,.surface-glass,.dialog-glass) {
+/* 当「Glass opacity」拉到 100% 或打开设置/命令等模态弹窗时，彻底关闭全窗玻璃表面的 backdrop-filter（关闭弹窗后主界面毛玻璃自动恢复），避免 ProMotion/高刷屏滚屏闪屏 */
+:is(:root[style*="--glass-blur: 0px"],:root[style*="--glass-blur:0px"],:root:has([data-app-modal],[data-slot="dialog-backdrop"],[data-slot="command-dialog-backdrop"])) :is([data-slot="composer-shell"]::before,[data-slot="composer-host"]::before,[data-chat-composer-main-surface="true"],[data-slot="composer-context-strip"],[data-scroll-to-end="true"],[data-thread-details-card],.dropdown-glass,.surface-glass,.dialog-glass,.alert-glass) {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
